@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Xender – Share Files</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Splash Screen -->
+  <div id="splash" class="screen active">
+    <div class="splash-content">
+      <div class="logo-ring">
+        <div class="logo-icon">
+          <svg viewBox="0 0 64 64" fill="none">
+            <path d="M32 8L52 22V42L32 56L12 42V22L32 8Z" fill="#00C853" opacity="0.2"/>
+            <path d="M24 28L32 22L40 28V36L32 42L24 36V28Z" fill="#00C853"/>
+            <path d="M20 32H44M32 20V44" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="splash-title">Xender</h1>
+      <p class="splash-tagline">Share files at lightning speed</p>
+      <div class="splash-loader">
+        <div class="loader-bar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main App -->
+  <div id="app" class="screen">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <div class="avatar">M</div>
+        <div>
+          <p class="device-name" id="myDeviceName">Cherry Phone</p>
+          <p class="device-status">Ready to share</p>
+        </div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+        </svg>
+      </button>
+    </header>
+
+    <!-- Pages -->
+    <main class="main-content">
+      <!-- Home Page -->
+      <section id="page-home" class="page active">
+        <div class="hero-cards">
+          <button class="hero-card send-card" id="sendBtn">
+            <div class="hero-icon send-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/>
+              </svg>
+            </div>
+            <span class="hero-label">Send</span>
+            <span class="hero-desc">Share files to nearby devices</span>
+          </button>
+          <button class="hero-card receive-card" id="receiveBtn">
+            <div class="hero-icon receive-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+            </div>
+            <span class="hero-label">Receive</span>
+            <span class="hero-desc">Get files from others</span>
+          </button>
+        </div>
+
+        <h2 class="section-title">Categories</h2>
+        <div class="category-grid">
+          <button class="category-item" data-category="photos">
+            <div class="cat-icon photos"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg></div>
+            <span>Photos</span>
+          </button>
+          <button class="category-item" data-category="videos">
+            <div class="cat-icon videos"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 10.5V7c0-.55-.45-1-1-1H4c-.55 0-1 .45-1 1v10c0 .55.45 1 1 1h12c.55 0 1-.45 1-1v-3.5l4 4v-11l-4 4z"/></svg></div>
+            <span>Videos</span>
+          </button>
+          <button class="category-item" data-category="music">
+            <div class="cat-icon music"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg></div>
+            <span>Music</span>
+          </button>
+          <button class="category-item" data-category="apps">
+            <div class="cat-icon apps"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 8h4V4H4v4zm6 12h4v-4h-4v4zm-6 0h4v-4H4v4zm0-6h4v-4H4v4zm6 0h4v-4h-4v4zm6-10v4h4V4h-4zm-6 4h4V4h-4v4zm6 6h4v-4h-4v4zm0 6h4v-4h-4v4z"/></svg></div>
+            <span>Apps</span>
+          </button>
+          <button class="category-item" data-category="files">
+            <div class="cat-icon files"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M14 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V8l-6-6zm2 16H8v-2h8v2zm0-4H8v-2h8v2zm-3-5V3.5L18.5 9H13z"/></svg></div>
+            <span>Files</span>
+          </button>
+          <button class="category-item" data-category="contacts">
+            <div class="cat-icon contacts"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg></div>
+            <span>Contacts</span>
+          </button>
+        </div>
+
+        <h2 class="section-title">Recent Transfers</h2>
+        <div class="recent-list" id="recentList">
+          <p class="empty-state">No recent transfers yet</p>
+        </div>
+      </section>
+
+      <!-- Send Page -->
+      <section id="page-send" class="page">
+        <div class="page-header">
+          <button class="back-btn" data-back>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <h2>Send Files</h2>
+        </div>
+
+        <div id="send-step-files" class="send-step active">
+          <p class="step-hint">Select files to share</p>
+          <div class="file-picker-area" id="filePickerArea">
+            <input type="file" id="fileInput" multiple hidden>
+            <div class="picker-placeholder" id="pickerPlaceholder">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+              <p>Tap to select files</p>
+              <span>or drag & drop here</span>
+            </div>
+            <div class="selected-files" id="selectedFiles"></div>
+          </div>
+          <button class="primary-btn" id="findDevicesBtn" disabled>Find Nearby Devices</button>
+        </div>
+
+        <div id="send-step-devices" class="send-step">
+          <div class="scanning-animation">
+            <div class="radar">
+              <div class="radar-dot"></div>
+              <div class="radar-sweep"></div>
+            </div>
+            <p class="scanning-text">Scanning for devices...</p>
+          </div>
+          <div class="device-list" id="deviceList"></div>
+        </div>
+
+        <div id="send-step-transfer" class="send-step">
+          <div class="transfer-card">
+            <div class="transfer-devices">
+              <div class="transfer-device">
+                <div class="avatar">M</div>
+                <span id="transferFromName">My Phone</span>
+              </div>
+              <div class="transfer-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+              <div class="transfer-device">
+                <div class="avatar remote" id="transferToAvatar">?</div>
+                <span id="transferToName">Device</span>
+              </div>
+            </div>
+            <div class="progress-section">
+              <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+              <div class="progress-info">
+                <span id="progressPercent">0%</span>
+                <span id="progressSpeed">0 MB/s</span>
+              </div>
+              <p class="progress-file" id="progressFile">Preparing...</p>
+            </div>
+          </div>
+          <button class="primary-btn success-btn hidden" id="transferDoneBtn">Done</button>
+        </div>
+      </section>
+
+      <!-- Receive Page -->
+      <section id="page-receive" class="page">
+        <div class="page-header">
+          <button class="back-btn" data-back>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+          </button>
+          <h2>Receive Files</h2>
+        </div>
+
+        <div id="receive-waiting" class="receive-state active">
+          <div class="receive-visual">
+            <div class="pulse-ring"></div>
+            <div class="pulse-ring delay"></div>
+            <div class="receive-icon-big">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+            </div>
+          </div>
+          <h3>Waiting for sender...</h3>
+          <p class="receive-hint">Make sure the sender opens Xender and taps Send</p>
+          <div class="device-id-card">
+            <span class="device-id-label">Your device name</span>
+            <strong id="receiveDeviceName">My Phone</strong>
+          </div>
+        </div>
+
+        <div id="receive-incoming" class="receive-state">
+          <div class="incoming-card">
+            <div class="incoming-avatar" id="incomingAvatar">S</div>
+            <h3 id="incomingName">Sender Device</h3>
+            <p>wants to send you <strong id="incomingCount">3</strong> files</p>
+            <p class="incoming-size" id="incomingSize">24.5 MB</p>
+          </div>
+          <div class="incoming-actions">
+            <button class="secondary-btn" id="rejectBtn">Reject</button>
+            <button class="primary-btn" id="acceptBtn">Accept</button>
+          </div>
+        </div>
+
+        <div id="receive-transfer" class="receive-state">
+          <div class="transfer-card">
+            <div class="transfer-devices">
+              <div class="transfer-device">
+                <div class="avatar remote" id="recvFromAvatar">S</div>
+                <span id="recvFromName">Sender</span>
+              </div>
+              <div class="transfer-arrow">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </div>
+              <div class="transfer-device">
+                <div class="avatar">M</div>
+                <span id="recvToName">My Phone</span>
+              </div>
+            </div>
+            <div class="progress-section">
+              <div class="progress-bar">
+                <div class="progress-fill receive-fill" id="recvProgressFill"></div>
+              </div>
+              <div class="progress-info">
+                <span id="recvProgressPercent">0%</span>
+                <span id="recvProgressSpeed">0 MB/s</span>
+              </div>
+              <p class="progress-file" id="recvProgressFile">Receiving...</p>
+            </div>
+          </div>
+          <button class="primary-btn success-btn hidden" id="recvDoneBtn">Done</button>
+        </div>
+      </section>
+
+      <!-- History Page -->
+      <section id="page-history" class="page">
+        <h2 class="section-title top">Transfer History</h2>
+        <div class="history-list" id="historyList">
+          <p class="empty-state">No transfer history</p>
+        </div>
+      </section>
+
+      <!-- Settings Page -->
+      <section id="page-settings" class="page">
+        <h2 class="section-title top">Settings</h2>
+        <div class="settings-group">
+          <label class="setting-item">
+            <span>Device Name</span>
+            <input type="text" id="deviceNameInput" value="My Phone" maxlength="20">
+          </label>
+          <div class="setting-item toggle-item">
+            <span>Auto-accept from trusted devices</span>
+            <label class="toggle">
+              <input type="checkbox" id="autoAccept">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+          <div class="setting-item toggle-item">
+            <span>Show transfer notifications</span>
+            <label class="toggle">
+              <input type="checkbox" id="notifications" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="settings-group">
+          <div class="setting-info">
+            <span>Version</span>
+            <span class="muted">8.2.1 (Demo)</span>
+          </div>
+          <div class="setting-info">
+            <span>Storage Used</span>
+            <span class="muted">1.2 GB</span>
+          </div>
+        </div>
+        <p class="demo-notice">This is a demo app. No real file transfers occur between devices.</p>
+      </section>
+    </main>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-page="home">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="nav-item" data-page="history">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3c-4.97 0-9 4.03-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42C8.27 19.99 10.51 21 13 21c4.97 0 9-4.03 9-9s-4.03-9-9-9zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+        <span>History</span>
+      </button>
+      <button class="nav-item" data-page="settings">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14 12.94c.04-.31.06-.63.06-.94 0-.31-.02-.63-.06-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.04.31-.06.63-.06.94s.02.63.06.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
+        <span>Settings</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
